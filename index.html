@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ders Programı</title>
+<meta name="claude:search" content="Haftalık ders programı oluşturucu. Derslerinizi ve isteklerinizi yazınca yapay zekâ programı oluşturur; elle de düzenleyebilirsiniz. Saatler düzenlenebilir ve her dersin haftalık sayısı görünür.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f1;--card:#fff;--ink:#17332e;--line:#b9ccc6;--head:#1f5c4f;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10201c;--card:#182d28;--ink:#e4f0ec;--line:#35544c;--head:#8fd0bd;--on:#10201c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10201c;--card:#182d28;--ink:#e4f0ec;--line:#35544c;--head:#8fd0bd;--on:#10201c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px Nunito,system-ui,sans-serif;padding:16px;max-width:1000px;margin:auto}
+h1{font-weight:800;margin:0 0 4px}
+p{margin:0 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+textarea{width:100%;min-height:100px}select,input,button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+button{cursor:pointer}
+.chip{color:#17332e;border:3px solid transparent}
+.on{border-color:var(--ink);font-weight:800}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px;background:var(--card);table-layout:fixed}
+th,td{border:1px solid var(--line);height:48px;text-align:center}
+thead th{background:var(--head);color:var(--on)}
+th input{width:100%;border:0;text-align:center;padding:4px;background:none;font-size:13px}
+td button{width:100%;height:48px;border:0;border-radius:0;background:none;overflow:hidden}
+.first{width:100px}[hidden]{display:none!important}.sat{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}#oneri{white-space:pre-wrap}#uyari{border:2px solid var(--head);border-radius:8px;padding:10px;margin-bottom:12px}.num{width:90px}
+@media print{.bar,p,#ai,#uyari{display:none}body{padding:0}table{min-width:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+nav{position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);padding:8px 0;z-index:2}nav button{flex:1}
+nav button.on,#dk,#yap,#tk{background:var(--head);color:var(--on);border-color:var(--head);font-weight:800}
+.kart,#rapor:not(:empty){background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.kart h3{margin:0 0 6px}.kart .bar{margin:8px 0 0}
+.cubuk{background:var(--head);color:var(--on);border-radius:4px;padding:4px 8px;margin:4px 0;white-space:nowrap;max-width:100%}
+#satirlar .num{flex:1;min-width:0;width:0}#satirlar .bar{flex-wrap:nowrap}
+#sohbet p{white-space:pre-wrap;display:block}@media print{#sohbet p{display:block}}
+body{line-height:1.45}
+h1{background:var(--head);color:var(--on);padding:20px;border-radius:18px;font-size:clamp(24px,6vw,34px);margin-bottom:10px}
+nav{gap:4px!important}nav button{border-radius:999px;padding:10px 6px;font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+section h2,section h3{margin-top:4px}
+input,select,textarea,button{border-radius:10px;min-height:42px}
+input,select,textarea{background:var(--bg)}
+button:hover:not(:disabled){filter:brightness(.95);border-color:var(--head)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--head);outline-offset:2px}
+input[type=checkbox]{min-height:0;width:18px;height:18px;vertical-align:-3px;accent-color:var(--head)}input[type=range]{accent-color:var(--head);vertical-align:middle}
+.wrap{border:1px solid var(--line);border-radius:12px}td button,th input{border-radius:0}
+.kart,#rapor:not(:empty){background:var(--bg);border-left:5px solid var(--head)}
+#satirlar .bar{border-bottom:1px solid var(--line);padding-bottom:8px}
+#oneri:not(:empty),#sohbet p{background:var(--bg);border-radius:14px;padding:12px}
+@media(max-width:480px){body{padding:10px}section{padding:12px}#satirlar strong{width:72px!important;font-size:13px}}
+@media print{section{border:0;padding:0}h1{background:none;color:var(--ink);padding:0}}
+
+:root:root{--bg:#f3f0ff;--card:#fff;--ink:#2b2350;--line:#ddd4fb;--head:#6c4cf1;--on:#fff}
+@media(prefers-color-scheme:dark){:root:root:not([data-theme=light]){--bg:#17122e;--card:#221b42;--ink:#f1edff;--line:#41366f;--head:#b6a4ff;--on:#1c1540}}
+:root:root[data-theme=dark]{--bg:#17122e;--card:#221b42;--ink:#f1edff;--line:#41366f;--head:#b6a4ff;--on:#1c1540}
+body{max-width:720px;font-size:16px}
+h1{background:linear-gradient(120deg,#6c4cf1,#e0508a);color:#fff;text-align:center}
+section{box-shadow:0 8px 24px #6c4cf11f}
+.secim button{flex:1;border-radius:999px}.secim button.on{background:var(--head);color:var(--on);font-weight:800}
+#gunbtn{width:100%;min-height:52px;font-size:18px;background:linear-gradient(120deg,#6c4cf1,#c43d7a);color:#fff;border:0;font-weight:800}
+#gunplan:not(:empty){white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:14px}
+summary{cursor:pointer;font-weight:800;padding:10px 0}
+</style>
+</head>
+<body>
+<h1 id="ad" contenteditable="true">Ders Programım</h1>
+<div id="uyari" hidden>Pazartesi 19:00 kontrolü: geçen hafta neleri yaptın, neleri yapmadın? <button id="takipac" data-t="0">Takibi doldur</button></div>
+<nav class="bar"><button data-t="4" class="on">☀️ Bugün</button><button data-t="0">📅 Program</button><button data-t="1">📝 Deneme</button><button data-t="3">🤖 Koç</button></nav>
+<section id="s4">
+<h2>Selam! Günün nasıl geçti?</h2>
+<p><label>Okuldan kaçta geldin? <input id="gelis" type="time"></label></p>
+<p><label>Kaçta yatacaksın? <input id="yatis" type="time"></label></p>
+<p>Bugün hangi konuları işlediniz?</p><textarea id="konu" placeholder="Örnek: Matematikte üslü ifadeler, Fende DNA"></textarea>
+<p>Moralin nasıl?</p><div class="bar secim" id="moral"></div>
+<p>Sosyal pilin nasıl?</p><div class="bar secim" id="pil"></div>
+<div class="bar"><button id="gunbtn">Bugünkü planımı yap ✨</button></div>
+<div id="gunplan" role="status"></div>
+<div class="bar"><button id="gunpdf" hidden>Günlük planı PDF indir</button><span id="gunpdfdurum" role="status"></span></div>
+</section>
+<section id="s0" hidden>
+<p>Derslerini ve isteklerini yaz, yapay zekâ yerleştirsin. Sonra kutulara dokunarak elle düzeltebilirsin.</p>
+<div id="ai">
+<textarea id="istek" aria-label="Yapay zekâya isteğin" placeholder="Örnek: Matematik 5 saat, Türkçe 4 saat, İngilizce 3 saat. Dersler 09:00-15:00 arası, 12:00 öğle arası, cuma öğleden sonra boş olsun."></textarea>
+<div class="bar"><button id="yap">Programı yapay zekâ yapsın</button><button id="geri" hidden>Önceki programa dön</button><span id="durum" role="status"></span></div>
+</div>
+<div class="bar"><input id="yeni" placeholder="Ders adı (ör. Matematik)" maxlength="30"><button id="ekle">Dersi ekle</button></div>
+<div class="bar" id="dersler"></div>
+<div class="wrap"><table id="tablo"></table></div>
+<div class="bar" style="margin-top:12px">
+<button id="satir">Saat ekle</button><button id="azalt">Son saati kaldır</button><button id="hs">Hafta sonunu aç/kapat</button><button id="sil">Tabloyu temizle</button><button id="pdf">PDF olarak indir</button><span id="pdfdurum" role="status"></span>
+</div>
+<details id="takipkutu"><summary>✅ Haftalık takip</summary>
+<p id="hafta"></p><div id="isler"></div>
+<textarea id="not" aria-label="Haftalık not" placeholder="Bu hafta neyi yapamadın, neden?"></textarea>
+<div class="bar"><button id="tk">Haftayı kaydet</button><span id="tdurum" role="status"></span></div>
+<div id="gecmis"></div>
+</details>
+</section>
+<section id="s1" hidden>
+<details><summary>🎯 Hayal netlerim</summary><div class="bar" id="hedefler"></div></details>
+<div id="hedefozet" class="kart"></div>
+<div class="bar"><input id="dt" type="date" aria-label="Tarih"><input id="dd" placeholder="Deneme adı (isteğe bağlı)" maxlength="40"></div>
+<div id="satirlar"></div>
+<div class="bar" style="margin-top:8px">
+<select id="kural" aria-label="Net hesabı"><option value="4">4 yanlış 1 doğruyu götürür</option><option value="3">3 yanlış 1 doğruyu götürür</option><option value="0">Yanlış götürmez</option></select>
+<button id="dk">Denemeyi kaydet</button></div>
+<p id="kayitdurum" role="status"></p><div id="grafik"></div><div id="denemeler"></div>
+<div class="bar"><button id="raporbtn">LGS puan raporu hazırla</button></div>
+<div id="rapor" role="status"></div>
+<h2>📕 Yanlış defteri</h2>
+<div class="bar"><select id="yders" aria-label="Ders"><option>Türkçe</option><option>Matematik</option><option>Fen</option><option>İnkılap</option><option>Din</option><option>İngilizce</option></select><input id="yno" placeholder="Deneme adı ve soru no" maxlength="40"><input id="ykonu" placeholder="Konu (ör. Üslü ifadeler)" maxlength="60"></div>
+<div class="bar"><label>Sorunun fotoğrafı <input id="yfoto" type="file" accept="image/*"></label><button id="yekle">Yanlışı kaydet</button><button id="ypdf">Hepsini PDF indir</button></div>
+<p id="ydurum" role="status"></p><div id="ylist"></div>
+</section>
+<section id="s3" hidden>
+<h2>Yapay zekâ koçu</h2>
+<p>Denemelerini analiz ettir, soru sor ya da zayıf derslerine göre program iste.</p>
+<div class="bar" style="margin-top:12px"><button id="onerbtn">Ayrıntılı analiz yap</button></div>
+<div id="oneri" role="status"></div>
+<div id="sohbet"></div>
+<div class="bar"><input id="soru" placeholder="Koça sor: Fen netimi nasıl artırırım?" maxlength="300" style="flex:1"><button id="sor">Sor</button></div>
+<div class="bar"><button id="mik">Konuşarak sor</button><label><input id="sesli" type="checkbox" checked> Cevabı sesli oku</label><button id="sus">Duraklat</button><button id="bitir">Sesi kapat</button><button id="tekrar">Baştan oku</button></div>
+<details><summary>Ses ayarları</summary><div class="bar"><label>Ses <select id="ses"></select></label><label>Hız <input id="hiz" type="range" min="0.8" max="1.3" step="0.05" value="1"></label></div></details>
+<p id="sesdurum" role="status"></p>
+<div class="bar"><button id="plan">Zayıf derslerime göre program hazırla</button></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+window.claude={use:async n=>n==='downloads'?{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}}:null};
+</script>
+<script>
+const renk=['#ffd166','#a8dadc','#f4a6b8','#b7e4a8','#cdb4f6','#ffb385','#9ec5fe','#e9e59a'];
+const gun=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+let v={ad:'Ders Programım',d:[],s:['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00'],h:{},w:false},sec=-1,onay=false;
+try{const k=JSON.parse(localStorage.getItem('program'));if(k)v=k}catch(e){}
+const $=i=>document.getElementById(i);
+const kaydet=()=>{try{localStorage.setItem('program',JSON.stringify(v))}catch(e){}};
+function el(t,m,f){const e=document.createElement(t);if(m!=null)e.textContent=m;if(f)e.onclick=f;return e}
+function ciz(){
+ $('dersler').replaceChildren(...v.d.map((d,i)=>{
+  const n=Object.values(v.h).filter(x=>x===i).length;
+  const b=el('button',`${d} (${n} saat)`,()=>{sec=i;ciz()});
+  b.className='chip'+(sec===i?' on':'');b.style.background=renk[i%8];return b}));
+ const t=$('tablo');t.replaceChildren();
+ const g=gun.slice(0,v.w?7:5),hr=t.createTHead().insertRow();
+ ['Saat',...g].forEach((x,i)=>{const h=el('th',x);if(!i)h.className='first';hr.append(h)});
+ const tb=t.createTBody();
+ v.s.forEach((s,r)=>{
+  const tr=tb.insertRow(),th=el('th'),inp=el('input');
+  inp.value=s;inp.ariaLabel='Saat';inp.oninput=()=>{v.s[r]=inp.value;kaydet()};th.append(inp);tr.append(th);
+  g.forEach((ad,c)=>{const k=r+'-'+c,i=v.h[k];
+   const b=el('button',v.d[i]||'',()=>{if(sec<0){$('yeni').focus();return}if(v.h[k]===sec)delete v.h[k];else v.h[k]=sec;kaydet();ciz()});
+   b.ariaLabel=`${ad} ${s} ${v.d[i]||'boş'}`;
+   const td=tr.insertCell();if(v.d[i]){td.style.background=renk[i%8];b.style.color='#17332e'}td.append(b)})});
+}
+function ekle(){const a=$('yeni').value.trim();if(!a)return;let i=v.d.indexOf(a);if(i<0)i=v.d.push(a)-1;sec=i;$('yeni').value='';kaydet();ciz()}
+$('ekle').onclick=ekle;
+$('yeni').onkeydown=e=>{if(e.key==='Enter')ekle()};
+$('ad').textContent=v.ad;$('ad').oninput=()=>{v.ad=$('ad').textContent;kaydet()};
+$('satir').onclick=()=>{v.s.push('');kaydet();ciz()};
+$('azalt').onclick=()=>{if(v.s.length<2)return;v.s.pop();for(const k in v.h)if(+k.split('-')[0]>=v.s.length)delete v.h[k];kaydet();ciz()};
+$('hs').onclick=()=>{v.w=!v.w;kaydet();ciz()};
+$('sil').onclick=()=>{const b=$('sil');if(!onay){onay=true;b.textContent='Emin misin? Tekrar dokun';setTimeout(()=>{onay=false;b.textContent='Tabloyu temizle'},3000);return}onay=false;b.textContent='Tabloyu temizle';v.h={};kaydet();ciz()};
+let eski=null;
+(async()=>{
+ let sample=null;try{sample=await window.claude.use('sample')}catch(e){}
+ if(!sample){$('yap').disabled=true;$('durum').textContent='Yapay zekâ bu görünümde kullanılamıyor.';return}
+ $('yap').onclick=async()=>{
+  const istek=$('istek').value.trim();
+  if(!istek){$('durum').textContent='Önce derslerini ve isteklerini yaz.';return}
+  $('yap').disabled=true;$('durum').textContent='Program hazırlanıyor...';
+  try{
+   const c=await sample.json(`Haftalık ders programı hazırla. İstek: ${istek}
+Mevcut saatler: ${v.s.join(', ')}
+Yalnızca JSON döndür: {"saatler":["09:00"],"haftaSonu":false,"yerlesim":[{"gun":0,"saat":0,"ders":"Matematik"}],"not":""}
+gun: 0=Pazartesi ... 6=Pazar. saat: "saatler" dizisindeki sıra (0'dan). Aynı kutuya iki ders koyma. İstenen ders saatlerine tam uy, dersleri haftaya dengeli dağıt. Ara veya boş saatleri yerleşime ekleme. Karşılayamadığın bir istek ya da varsayım varsa "not" alanına Türkçe kısaca yaz.`,{cache:false});
+   const saat=c.saatler.map(String).slice(0,16),d=[],h={};
+   const hs=!!c.haftaSonu||c.yerlesim.some(x=>x.gun>4);
+   for(const x of c.yerlesim){
+    if(!Number.isInteger(x.gun)||!Number.isInteger(x.saat)||x.gun<0||x.gun>6||x.saat<0||x.saat>=saat.length||!x.ders)continue;
+    const ad=String(x.ders);let i=d.indexOf(ad);if(i<0)i=d.push(ad)-1;h[x.saat+'-'+x.gun]=i}
+   if(!d.length)throw new Error('boş');
+   eski=JSON.stringify(v);v={ad:v.ad,d,s:saat,h,w:hs};sec=-1;kaydet();ciz();
+   $('geri').hidden=false;$('durum').textContent='Hazır. Saat sayılarını kontrol et. '+(c.not||'');
+  }catch(e){$('durum').textContent=e.code==='not_granted'?'Yapay zekâ izni verilmedi.':e.code==='rate_limited'?'Kullanım sınırına ulaşıldı, biraz sonra tekrar dene.':'Program oluşturulamadı. İsteğini daha açık yazıp tekrar dene.'}
+  $('yap').disabled=false;
+ };
+})();
+$('geri').onclick=()=>{v=JSON.parse(eski);sec=-1;kaydet();ciz();$('geri').hidden=true};
+ciz();
+let z={d:[],t:{}};
+try{const k=JSON.parse(localStorage.getItem('takip'));if(k)z=k}catch(e){}
+const zk=()=>{try{localStorage.setItem('takip',JSON.stringify(z))}catch(e){}};
+const gunStr=t=>t.toLocaleDateString('sv-SE');
+function donem(){const n=new Date(),m=new Date(n);m.setDate(n.getDate()-(n.getDay()+6)%7);m.setHours(19,0,0,0);if(m>n)m.setDate(m.getDate()-7);return gunStr(m)}
+const uyar=()=>{$('uyari').hidden=!v.d.length||!!z.t[donem()]?.kayit};
+const dersler=['Türkçe','Matematik','Fen','İnkılap','Din','İngilizce'];
+let duzen=null,silinecek=null;
+function parca(x){const i=x.ders.lastIndexOf(', '),son=i<0?x.ders:x.ders.slice(i+2);return dersler.includes(son)?{ad:i<0?'':x.ders.slice(0,i),ders:son}:{ad:x.ders,ders:''}}
+const anahtar=x=>x.tarih+'|'+parca(x).ad;
+function denemeCiz(){
+ const g={};z.d.forEach(x=>(g[anahtar(x)]=g[anahtar(x)]||[]).push(x));
+ const keys=Object.keys(g).sort(),toplam=k=>g[k].reduce((t,x)=>t+x.net,0);
+ const tam=keys.filter(k=>dersler.every(d=>g[k].some(x=>parca(x).ders===d)));
+ const grafik=[];
+ if(tam.length){grafik.push(el('h3','Gelişim (6 dersi tam denemeler, toplam 90 net üzerinden)'));
+  tam.slice(-8).forEach(k=>{const e=el('div'),c=el('div',`${k.split('|')[0]}: ${toplam(k).toFixed(2)} net`);c.className='cubuk';c.style.width=Math.max(45,toplam(k)/90*100)+'%';e.append(c);grafik.push(e)})}
+ $('grafik').replaceChildren(...grafik);
+ $('denemeler').replaceChildren(...keys.reverse().map(k=>{
+  const [tarih,ad]=[k.slice(0,10),k.slice(11)],kart=el('div');kart.className='kart';
+  kart.append(el('h3',`${ad||'Deneme'} (${tarih}), toplam ${toplam(k).toFixed(2)} net`));
+  const nets={};g[k].forEach(x=>nets[parca(x).ders]=x.net);
+  if(dersler.every(d=>d in nets)&&$('kural').value==='3'){const pu=puanla(nets);const e=el('strong',`Tahmini LGS puanı: ${pu}, yüzdelik: ${dilim(pu)}`);kart.append(e)}
+  g[k].forEach(x=>kart.append(el('div',`${parca(x).ders||x.ders}: ${x.d} doğru, ${x.y} yanlış, ${x.b} boş, ${x.net} net`)));
+  const bar=el('div');bar.className='bar';
+  bar.append(el('button','Düzenle',()=>{duzen=k;$('dt').value=tarih;$('dd').value=ad;
+   alanlar.forEach(a=>{const x=g[k].find(e=>parca(e).ders===a.ad);a.g.forEach((i,n)=>i.value=x?[x.d,x.y,x.b][n]:'')});
+   $('dk').textContent='Değişikliği kaydet';$('dt').scrollIntoView()}),
+  el('button',silinecek===k?'Silmek için tekrar dokun':'Sil',()=>{if(silinecek!==k){silinecek=k;denemeCiz();return}silinecek=null;z.d=z.d.filter(x=>anahtar(x)!==k);zk();denemeCiz()}));
+  kart.append(bar);return kart}));
+ if(!keys.length)$('denemeler').textContent='Henüz deneme yok. Yukarıdan ilk denemeni kaydet.';
+}
+function takipCiz(){
+ const k=donem(),w=z.t[k]||(z.t[k]={durum:{},not:'',kayit:false});
+ $('hafta').textContent=`${k} pazartesi kontrolü. Her derse dokunarak yaptım veya yapmadım seç.`;
+ $('isler').replaceChildren(...v.d.map(a=>{const e=el('div');e.className='sat';
+  const b=el('button',w.durum[a]||'Seç',()=>{w.durum[a]=w.durum[a]==='Yaptım'?'Yapmadım':'Yaptım';zk();takipCiz()});e.append(el('span',a),b);return e}));
+ if(!v.d.length)$('isler').textContent='Önce Program bölümünden ders ekle.';
+ $('not').value=w.not;$('not').oninput=()=>{w.not=$('not').value;zk()};
+ $('gecmis').replaceChildren(...Object.keys(z.t).filter(t=>t!==k&&z.t[t].kayit).sort().reverse().map(t=>el('p',t+': '+Object.entries(z.t[t].durum).map(([a,d])=>a+' '+d.toLowerCase()).join(', '))));
+}
+function sekme(n){[0,1,3,4].forEach(i=>$('s'+i).hidden=i!==n);document.querySelectorAll('nav button').forEach(b=>b.className=+b.dataset.t===n?'on':'');if(n===1)denemeCiz();if(n===0){$('tdurum').textContent='';takipCiz()}}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>sekme(+b.dataset.t));
+$('dt').value=gunStr(new Date());
+$('kural').value='3';
+const alanlar=['Türkçe','Matematik','Fen','İnkılap','Din','İngilizce'].map(ad=>{const e=el('div');e.className='bar';const s=el('strong',ad);s.style.width='90px';e.append(s);
+ const g=['Doğru','Yanlış','Boş'].map(t=>{const i=el('input');i.type='number';i.min=0;i.className='num';i.placeholder=t;i.ariaLabel=ad+' '+t;e.append(i);return i});
+ $('satirlar').append(e);return{ad,g}});
+$('dk').onclick=()=>{const k=+$('kural').value,isim=$('dd').value.trim(),tarih=$('dt').value,yeni=[],o=$('kayitdurum');
+ if(!tarih){o.textContent='Tarih seç.';return}
+ for(const{ad,g}of alanlar){const[d,y,b]=g.map(i=>Math.max(0,Math.floor(+i.value||0))),soru=['Türkçe','Matematik','Fen'].includes(ad)?20:10;
+  if(d+y+b===0)continue;
+  if(k===3&&d+y+b>soru){o.textContent=`${ad} en fazla ${soru} soru olabilir.`;return}
+  yeni.push({tarih,ders:isim?isim+', '+ad:ad,d,y,b,net:+(d-(k?y/k:0)).toFixed(2)})}
+ if(!yeni.length){o.textContent='En az bir dersin soru sayılarını yaz.';return}
+ z.d=z.d.filter(x=>anahtar(x)!==duzen&&!yeni.some(n=>n.tarih===x.tarih&&n.ders===x.ders)).concat(yeni);zk();
+ duzen=null;$('dk').textContent='Denemeyi kaydet';$('dd').value='';alanlar.forEach(a=>a.g.forEach(i=>i.value=''));o.textContent='Deneme kaydedildi.';denemeCiz()};
+$('tk').onclick=()=>{takipCiz();z.t[donem()].kayit=true;zk();uyar();$('tdurum').textContent='Kaydedildi.'};
+const veri=()=>`Bugün: ${gunStr(new Date())}
+Denemeler (net = doğru - yanlışın payı): ${JSON.stringify([...z.d].sort((a,b)=>a.tarih.localeCompare(b.tarih)).slice(-60))}
+Haftalık takip: ${JSON.stringify(Object.entries(z.t).sort().slice(-6))}
+Son günler: ${JSON.stringify(Object.entries(z.g||{}).sort().slice(-7).map(([t,{plan,...x}])=>[t,x]))}
+Yanlış defteri: ${JSON.stringify(yl.slice(0,30).map(({foto,...q})=>q))}
+Ders programı: ${JSON.stringify({saatler:v.s,yerlesim:Object.entries(v.h).map(([k,i])=>{const[r,c]=k.split('-');return gun[c]+' '+v.s[r]+' '+v.d[i]})})}`;
+const kocluk='Bir öğrencinin ders çalışma koçusun. Türkçe, düz metinle (markdown kullanmadan), sade ve cesaret verici yaz. Yalnızca verilen veriye dayan, veri azsa bunu söyle. Puan veya başarı garantisi verme. Uyku, yemek ve dinlenmeden kısan bir plan önerme. Öğrenci yoğun kaygı veya sıkıntı anlatırsa güvendiği bir yetişkinle ya da rehber öğretmeniyle konuşmasını söyle.';
+let gecmisSohbet=[];
+async function yz(istek,hedef){
+ let sample=null;try{sample=await window.claude.use('sample')}catch(e){}
+ if(!sample){hedef.textContent='Yapay zekâ bu görünümde kullanılamıyor.';return null}
+ $('onerbtn').disabled=$('sor').disabled=true;hedef.textContent='Düşünüyorum...';let cevap=null;
+ try{cevap=(await sample(istek,{cache:false,modelTier:'complex',onText:({text})=>hedef.textContent=text})).text}
+ catch(e){hedef.textContent=e.code==='rate_limited'?'Kullanım sınırına ulaşıldı, biraz sonra tekrar dene.':'Cevap alınamadı, tekrar dene.'}
+ $('onerbtn').disabled=$('sor').disabled=false;return cevap}
+$('onerbtn').onclick=()=>{
+ if(!z.d.length){$('oneri').textContent='Önce en az bir deneme kaydet.';return}
+ yz(`${kocluk}
+Şu başlıklarla analiz yap: Gidişat (önceki denemelere göre artış/azalış), Güçlü dersler, Öncelikli 2 ders (nedeni, yanlış mı boş mu fazla), Bu haftanın planı (programdaki boşluklara göre gün gün, gerçekçi), Gelecek denemede hedef net.
+${veri()}`,$('oneri'))};
+async function sor(){
+ const q=$('soru').value.trim();if(!q||$('sor').disabled)return;$('soru').value='';
+ const soru=el('p','Sen: '+q),yanit=el('p');$('sohbet').append(soru,yanit);
+ const c=await yz([{role:'user',content:kocluk+'\n'+veri()},...gecmisSohbet.slice(-8),{role:'user',content:q}],yanit);
+ if(c){gecmisSohbet.push({role:'user',content:q},{role:'assistant',content:c});oku(c)}}
+let cumleler=[],sira=0,tur=0,durdu=false,sonMetin='';
+function sesler(){const tr=(window.speechSynthesis?.getVoices()||[]).filter(x=>x.lang.toLowerCase().startsWith('tr'));
+ const puan=x=>/natural|neural|premium|enhanced|gelişmiş/i.test(x.name)?2:/google|online/i.test(x.name)?1:0;
+ return tr.sort((a,b)=>puan(b)-puan(a))}
+function sesListesi(){const sec0=$('ses').value;$('ses').replaceChildren(...sesler().map(x=>{const o=el('option',x.name);o.value=x.name;return o}));if(sesler().some(x=>x.name===sec0))$('ses').value=sec0}
+sesListesi();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=sesListesi;
+function cal(){const t=++tur;speechSynthesis.cancel();durdu=false;$('sus').textContent='Duraklat';
+ const sonraki=()=>{if(t!==tur||sira>=cumleler.length)return;
+  const u=new SpeechSynthesisUtterance(cumleler[sira]);u.lang='tr-TR';u.rate=+$('hiz').value;
+  const x=sesler().find(a=>a.name===$('ses').value);if(x)u.voice=x;
+  u.onend=()=>{if(t!==tur)return;sira++;setTimeout(sonraki,250)};speechSynthesis.speak(u)};
+ sonraki()}
+function bitir(){tur++;durdu=false;window.speechSynthesis?.cancel();$('sus').textContent='Duraklat'}
+function oku(t,zorla){sonMetin=t;if((!zorla&&!$('sesli').checked)||!window.speechSynthesis)return;
+ cumleler=(t.replace(/[*#_`]/g,'').match(/(?:\d\.\d|[^.!?\n])+[.!?]*/g)||[]).filter(p=>p.trim());sira=0;cal()}
+$('sus').onclick=()=>{if(!window.speechSynthesis)return;
+ if(durdu){cal();return}
+ if(sira<cumleler.length){tur++;durdu=true;speechSynthesis.cancel();$('sus').textContent='Devam et'}};
+$('bitir').onclick=bitir;
+$('tekrar').onclick=()=>{if(sonMetin)oku(sonMetin,true)};
+$('mik').onclick=()=>{
+ const S=window.SpeechRecognition||window.webkitSpeechRecognition,o=$('sesdurum'),yedek='Mikrofon burada çalışmıyor. Soru kutusuna dokunup klavyendeki mikrofonla söyleyebilirsin.';
+ if(!S){o.textContent=yedek;$('soru').focus();return}
+ window.bitirSes?.();bitir();
+ try{const t=new S();t.lang='tr-TR';o.textContent='Dinliyorum...';
+  t.onresult=e=>{o.textContent='';$('soru').value=e.results[0][0].transcript;sor()};
+  t.onerror=()=>o.textContent=yedek;
+  t.onend=()=>{if(o.textContent==='Dinliyorum...')o.textContent='Ses duyulmadı, tekrar dene.'};
+  t.start()}catch(e){o.textContent=yedek}};
+$('sor').onclick=sor;$('soru').onkeydown=e=>{if(e.key==='Enter')sor()};
+$('plan').onclick=()=>{
+ if(!z.d.length){$('oneri').textContent='Önce en az bir deneme kaydet.';return}
+ const son={};[...z.d].sort((a,b)=>a.tarih.localeCompare(b.tarih)).forEach(x=>son[parca(x).ders||x.ders]=x.net);
+ $('istek').value=`Haftalık LGS çalışma programı yap. Son deneme netlerim: ${Object.entries(son).map(([a,n])=>a+' '+n).join(', ')} (Türkçe, Matematik, Fen 20 soru, diğerleri 10). Zayıf derslere daha çok saat ver, her gün dinlenme boşluğu bırak.`;
+ sekme(0);$('istek').scrollIntoView()};
+uyar();setInterval(uyar,60000);
+let yl=[];try{yl=JSON.parse(localStorage.getItem('yanlislar'))||[]}catch(e){}
+function ysakla(yeni){try{localStorage.setItem('yanlislar',JSON.stringify(yeni));yl=yeni;return true}catch(e){$('ydurum').textContent='Yer doldu ya da tarayıcı kayda izin vermiyor. PDF indirip eski soruları sil.';return false}}
+const resim=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+function ycizim(){$('ylist').replaceChildren(...yl.map((q,n)=>{const e=el('div');e.className='kart';e.append(el('strong',`${q.ders}: ${q.no} ${q.konu}`));
+ if(q.foto){const im=el('img');im.src=q.foto;im.alt='Yanlış yapılan soru';im.style.cssText='max-width:100%;display:block';e.append(im)}
+ const bar=el('div'),cevap=el('p');bar.className='bar';cevap.style.whiteSpace='pre-wrap';
+ if(q.foto)bar.append(el('button','Koç anlatsın',async ev=>{const b=ev.target;let sm=null;try{sm=await window.claude.use('sample')}catch(x){}
+  if(!sm){cevap.textContent='Yapay zekâ bu görünümde kullanılamıyor.';return}
+  b.disabled=true;cevap.textContent='Soruyu inceliyorum...';
+  try{const blob=await(await fetch(q.foto)).blob();await sm(`${kocluk} Fotoğraftaki ${q.ders} sorusunu 8. sınıf düzeyinde adım adım anlat. Okuyamadığın yer varsa söyle, tahmin etme.`,{images:[blob],modelTier:'complex',onText:({text})=>cevap.textContent=text})}
+  catch(x){cevap.textContent='Soru anlatılamadı, daha net bir fotoğrafla tekrar dene.'}b.disabled=false}));
+ let emin=false;bar.append(el('button','Sil',ev=>{if(!emin){emin=true;ev.target.textContent='Silmek için tekrar dokun';return}if(ysakla(yl.filter((_,i)=>i!==n)))ycizim()}));
+ e.append(bar,cevap);return e}))}
+ycizim();
+$('yekle').onclick=async()=>{const o=$('ydurum'),f=$('yfoto').files[0],q={ders:$('yders').value,no:$('yno').value.trim(),konu:$('ykonu').value.trim(),foto:''};
+ if(!f&&!q.no&&!q.konu){o.textContent='Soru numarası, konu ya da fotoğraf ekle.';return}
+ if(f){const u=URL.createObjectURL(f);try{const im=await resim(u),k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);q.foto=c.toDataURL('image/jpeg',.7)}catch(e){o.textContent='Bu fotoğraf açılamadı, JPG olarak dene.';return}finally{URL.revokeObjectURL(u)}}
+ if(ysakla([q,...yl])){$('yno').value=$('ykonu').value=$('yfoto').value='';o.textContent='Kaydedildi.';ycizim()}};
+(async()=>{let indir=null;try{indir=await window.claude.use('downloads')}catch(e){}
+ if(!indir){$('ypdf').disabled=true;return}
+ $('ypdf').onclick=async()=>{const o=$('ydurum');if(!yl.length){o.textContent='Defter boş.';return}
+  try{const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+   for(let n=0;n<yl.length;n++){const q=yl[n],c=document.createElement('canvas');c.width=1000;c.height=1414;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1000,1414);x.fillStyle='#2b2350';x.font='bold 30px sans-serif';x.fillText(`${n+1}. ${q.ders}: ${q.no}`,50,70,900);x.font='26px sans-serif';x.fillText(q.konu,50,115,900);
+    if(q.foto){const im=await resim(q.foto),k=Math.min(900/im.width,1200/im.height);x.drawImage(im,50,150,im.width*k,im.height*k)}
+    if(n)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.85),'JPEG',0,0,210,297)}
+   await indir.save({filename:'yanlis-defteri.pdf',data:pdf.output('blob')});o.textContent='PDF hazırlandı.'}
+  catch(e){o.textContent='PDF indirilemedi ya da iptal edildi.'}}})();
+function puanla(n){const k={'Türkçe':4.10,'Matematik':4.63,'Fen':3.89,'İnkılap':1.72,'Din':1.81,'İngilizce':1.53};
+ return Math.min(500,Math.round(197+Object.entries(k).reduce((t,[d,a])=>t+a*Math.max(0,n[d]||0),0)))}
+function dilim(p){const t=[[300,35],[350,21],[400,10],[450,3],[460,2.1],[480,.6],[500,.05]];
+ if(p<300)return '%35\'ten geride';
+ for(let i=1;i<t.length;i++)if(p<=t[i][0]){const[a,x]=t[i-1],[b,y]=t[i];return 'yaklaşık %'+(x+(y-x)*(p-a)/(b-a)).toFixed(p>450?1:0)}
+ return 'yaklaşık %0.05'}
+z.hedef=z.hedef||{};
+function hedefCiz(){const tam=Object.keys(z.hedef).length===6;const pu=tam&&puanla(z.hedef);
+ $('hedefozet').textContent=tam?`🎯 Hayalim: ${Object.values(z.hedef).reduce((a,b)=>a+b,0)} net, yaklaşık ${pu} puan, yüzdelik ${dilim(pu)}`:'🎯 Altı dersin hayal netini yaz, hedef puanını gör.'}
+$('hedefler').replaceChildren(...['Türkçe','Matematik','Fen','İnkılap','Din','İngilizce'].map((d,n)=>{const l=el('label',d+' '),i=el('input'),max=n<3?20:10;i.type='number';i.min=0;i.max=max;i.className='num';i.value=z.hedef[d]??'';
+ i.onchange=()=>{if(i.value==='')delete z.hedef[d];else{z.hedef[d]=Math.min(max,Math.max(0,+i.value));i.value=z.hedef[d]}zk();hedefCiz()};l.append(i);return l}));
+hedefCiz();
+$('takipac').addEventListener('click',()=>$('takipkutu').open=true);
+z.g=z.g||{};
+const bugun=gunStr(new Date()),kayit=z.g[bugun]||{};
+function secim(id,liste){$(id).replaceChildren(...liste.map(t=>{const b=el('button',t,()=>{kayit[id]=t;secim(id,liste)});b.className=kayit[id]===t?'on':'';b.ariaPressed=kayit[id]===t;return b}))}
+secim('moral',['😄 Harika','🙂 İyi','😐 İdare eder','😕 Keyifsiz','😢 Kötü']);
+secim('pil',['🔋 Dolu','🔋 Yarım','🪫 Bitik']);
+for(const a of ['gelis','yatis','konu'])$(a).value=kayit[a]||'';
+function planCiz(){const p=kayit.plan,o=$('gunplan');o.replaceChildren();$('gunpdf').hidden=!p?.satirlar;
+ if(!p?.satirlar)return;
+ const t=el('table'),ust=t.createTHead().insertRow();t.style.minWidth='0';ust.append(el('th','Saat'),el('th','Ne yapacaksın?'));ust.cells[0].style.width='35%';
+ const tb=t.createTBody();p.satirlar.forEach(x=>{const tr=tb.insertRow();tr.insertCell().textContent=x.saat;tr.insertCell().textContent=x.is});
+ o.append(el('p',p.mesaj),t)}
+planCiz();
+$('gunbtn').onclick=async()=>{
+ const o=$('gunplan');
+ for(const a of ['gelis','yatis','konu'])kayit[a]=$(a).value.trim();
+ if(!kayit.gelis||!kayit.moral||!kayit.pil){o.textContent='Geliş saatini, moralini ve sosyal pilini seç, sonra planını yapalım.';return}
+ z.g[bugun]=kayit;zk();
+ let sample=null;try{sample=await window.claude.use('sample')}catch(e){}
+ if(!sample){o.textContent='Yapay zekâ bu görünümde kullanılamıyor.';return}
+ $('gunbtn').disabled=true;o.textContent='Planın hazırlanıyor...';
+ const {plan,...yanit}=kayit;
+ try{const c=await sample.json(`${kocluk}
+Bugün için en fazla 8 satırlık saat saat ders planı yap. Eve gelince en az 30 dakika dinlenme ve yemek koy, yatıştan 30 dakika önce dersi bitir. İşlenen konuların tekrarını ve zayıf dersleri öne al. Moral düşükse veya sosyal pil bitikse yükü azalt. Kendine zarar verme veya yaşamak istememe belirtisi varsa satirlar boş dizi olsun ve mesajda hemen güvendiği bir yetişkine söylemesini, acil durumda 112'yi aramasını yaz.
+Yalnızca JSON döndür: {"mesaj":"moraline sıcak bir cümle","satirlar":[{"saat":"16:00-16:30","is":"Dinlenme"}]}
+Bugünkü cevaplar: ${JSON.stringify(yanit)}
+${veri()}`,{cache:false,modelTier:'complex'});
+  kayit.plan={mesaj:String(c.mesaj||''),satirlar:c.satirlar.map(x=>({saat:String(x.saat),is:String(x.is)}))};zk();planCiz();
+ }catch(e){o.textContent='Plan hazırlanamadı, biraz sonra tekrar dene.'}
+ $('gunbtn').disabled=false};
+(async()=>{let indir=null;try{indir=await window.claude.use('downloads')}catch(e){}
+ if(!indir){$('gunpdf').disabled=true;return}
+ $('gunpdf').onclick=async()=>{const p=kayit.plan,k=document.createElement('canvas');k.width=1000;k.height=1414;const c=k.getContext('2d');
+  c.fillStyle='#fff';c.fillRect(0,0,1000,1414);c.textBaseline='middle';c.strokeStyle='#8877cc';c.fillStyle='#2b2350';
+  c.font='bold 36px sans-serif';c.fillText('Günlük planım, '+bugun,50,70);
+  let y=130;const h=Math.min(100,1200/p.satirlar.length);c.font='22px sans-serif';
+  p.satirlar.forEach(x=>{c.strokeRect(50,y,220,h);c.strokeRect(270,y,680,h);c.fillText(x.saat,62,y+h/2,200);
+   const l=[''];for(const w of x.is.split(' ')){const n=(l[l.length-1]+' '+w).trim();if(c.measureText(n).width>650&&l[l.length-1])l.push(w);else l[l.length-1]=n}
+   l.slice(0,3).forEach((t,i,a)=>c.fillText(t,285,y+h/2+(i-(a.length-1)/2)*26,650));y+=h});
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});pdf.addImage(k.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297);
+  try{await indir.save({filename:'gunluk-plan.pdf',data:pdf.output('blob')});$('gunpdfdurum').textContent='PDF hazırlandı.'}catch(e){$('gunpdfdurum').textContent='PDF indirilemedi ya da iptal edildi.'}}
+})();
+function pdfYap(){
+ const W=1414,H=1000,sayfalar=[];let c;
+ const yeni=()=>{const k=document.createElement('canvas');k.width=W;k.height=H;sayfalar.push(k);c=k.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,W,H);c.textBaseline='middle'};
+ const yaz=(t,x,y,en,boy,kalin)=>{c.fillStyle='#17332e';c.font=`${kalin?'bold ':''}${boy}px Nunito, sans-serif`;c.fillText(t,x,y,en)};
+ yeni();yaz(v.ad,40,50,W-80,36,true);
+ const g=gun.slice(0,v.w?7:5),en=(W-80-130)/g.length,boy=Math.min(70,840/(v.s.length+1));
+ const kutu=(x,y,w,t,r,kalin)=>{if(r){c.fillStyle=r;c.fillRect(x,y,w,boy)}c.strokeStyle='#7d9a92';c.strokeRect(x,y,w,boy);yaz(t,x+8,y+boy/2,w-16,Math.min(22,boy*.5),kalin)};
+ ['Saat',...g].forEach((t,i)=>kutu(i?170+(i-1)*en:40,100,i?en:130,t,'#d5e8e2',true));
+ v.s.forEach((t,r)=>{const y=100+(r+1)*boy;kutu(40,y,130,t,null,true);g.forEach((_,k)=>{const i=v.h[r+'-'+k];kutu(170+k*en,y,en,v.d[i]||'',v.d[i]?renk[i%8]:null)})});
+ const analiz=$('oneri').textContent.trim();
+ if(analiz.length>80){yeni();let y=50;yaz('Koç analizi',40,y,W-80,32,true);y+=50;c.font='22px Nunito, sans-serif';
+  for(const par of analiz.split('\n')){let satir='';
+   const bas=()=>{if(y>H-40){yeni();y=50}yaz(satir,40,y,W-80,22);y+=32;satir=''};
+   for(const kelime of par.split(' ')){c.font='22px Nunito, sans-serif';if(satir&&c.measureText(satir+' '+kelime).width>W-80)bas();satir+=(satir?' ':'')+kelime}
+   bas()}}
+ const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+ sayfalar.forEach((k,i)=>{if(i)pdf.addPage();pdf.addImage(k.toDataURL('image/jpeg',.92),'JPEG',0,0,297,210)});
+ return pdf.output('blob')}
+(async()=>{
+ let indir=null;try{indir=await window.claude.use('downloads')}catch(e){}
+ if(!indir){$('pdf').disabled=true;$('pdfdurum').textContent='PDF indirme bu görünümde kullanılamıyor.';return}
+ $('pdf').onclick=async()=>{const o=$('pdfdurum');
+  try{await indir.save({filename:'ders-programi.pdf',data:pdfYap()});o.textContent='PDF hazırlandı.'}
+  catch(e){o.textContent='PDF indirilemedi ya da iptal edildi.'}}
+})();
+$('raporbtn').onclick=()=>{
+ const bilgi=[['Türkçe',20,4],['Matematik',20,4],['Fen',20,4],['İnkılap',10,1],['Din',10,1],['İngilizce',10,1]],satir=[],eksik=[];let top=0,zayif=null;
+ for(const[ad,soru,kat]of bilgi){
+  const x=z.d.filter(e=>e.ders===ad||e.ders.endsWith(', '+ad)).sort((a,b)=>a.tarih.localeCompare(b.tarih)).pop();
+  if(!x||x.d+x.y+x.b>soru){eksik.push(`${ad} (${soru} soru)`);continue}
+  const net=x.d-x.y/3;top+=Math.max(0,net)*kat;
+  const oran=net/soru;if(!zayif||oran<zayif.oran)zayif={ad,oran};
+  satir.push(el('p',`${ad}: ${net.toFixed(2)} / ${soru} net (${x.tarih})`))}
+ if(eksik.length)satir.push(el('p','Puan için şu derslerin sonucu eksik ya da soru sayısı fazla girilmiş: '+eksik.join(', ')));
+ else{const nets={};satir.length;for(const[ad]of bilgi){const x=z.d.filter(e=>e.ders===ad||e.ders.endsWith(', '+ad)).sort((a,b)=>a.tarih.localeCompare(b.tarih)).pop();nets[ad]=x.d-x.y/3}
+  const pu=puanla(nets);satir.push(el('h2',`Tahmini LGS puanı: yaklaşık ${pu} / 500`),el('p',`Tahmini yüzdelik dilim: ${dilim(pu)}. En çok çalışma isteyen ders: ${zayif.ad}. Bunlar 2026 verilerine dayanan kaba tahminlerdir, resmi sonuç farklı olabilir.`))}
+ $('rapor').replaceChildren(...satir)};
+sekme(0);
+</script>
+</body>
+</html>
